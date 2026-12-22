@@ -29,6 +29,8 @@ Help Options:
 Add your url and key to postfix-status-tracker.service, then :
 
 ```
+# make
+# cp postfix-status-tracker /usr/local/bin
 # cp postfix-status-tracker.service /usr/lib/systemd/system
 # systemctl enable postfix-status-tracker
 # systemctl start postfix-status-tracker
