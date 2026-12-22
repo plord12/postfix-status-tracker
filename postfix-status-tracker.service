@@ -1,0 +1,19 @@
+[Unit]
+Description=Postfix status tracker
+Documentation=https://github.com/plord12/postfix-status-tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/postfix-status-tracker --follow --url "https://myserver/wp-json/npmp-pro/v1/postfix-status" --key "mykey"
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartForceExitStatus=SIGPIPE
+KillMode=mixed
+LimitMEMLOCK=8M:8M
+PrivateMounts=true
+
+[Install]
+WantedBy=multi-user.target
